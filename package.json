@@ -91,5 +91,8 @@
       "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": false
     }
+  },
+  "allowScripts": {
+    "electron-winstaller": false
   }
 }
