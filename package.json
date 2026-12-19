@@ -67,6 +67,7 @@
     "productName": "EffectConductor",
     "files": [
       "electron/**/*",
+      "!electron/**/*.test.js",
       "build/**/*",
       "package.json"
     ],

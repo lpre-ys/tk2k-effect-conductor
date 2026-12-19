@@ -8,9 +8,10 @@ const {
 } = require("electron");
 const path = require("path");
 const fs = require("fs");
-const { tk2k, getEmptyData, write, read, parser } = require("tk2k-clipdata");
+const { tk2k, getEmptyData, write, read } = require("tk2k-clipdata");
 const i18n = require("./configs/i18next.config");
 const menuTemplate = require("./menuTemplate");
+const parseAnimeInfo = require("./parseAnimeInfo");
 // electron-store v9以降はESM専用のため、CJSからは default を取り出す必要がある
 const ElectronStore = require("electron-store").default;
 
@@ -244,16 +245,7 @@ ipcMain.handle("read-info", () => {
   console.log("read-info");
 
   return read(tk2k.ANIME)
-    .then((data) => {
-      const result = {};
-      result.title = parser.parseString(data.title.raw);
-      result.material = parser.parseString(data.material.raw);
-      result.target = parser.parseBer(data.target.raw);
-      result.yLine = parser.parseBer(data.yLine.raw);
-      result.rawEffect = Array.from(data.effectList.raw);
-
-      return result;
-    })
+    .then(parseAnimeInfo)
     .catch((error) => {
       console.log(error);
     });
